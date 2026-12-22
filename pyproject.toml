@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "earnings-call-podcaster"
+version = "0.2.0"
+description = "AlphaCast: Autonomous financial earnings call debriefer and multi-speaker podcast producer built with Google ADK and Gemini TTS."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Arman" }]
+keywords = ["earnings", "finance", "podcast", "google-adk", "gemini", "tts", "pydantic"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "google-adk>=1.22.0,<2.0.0",
+    "google-genai>=1.0.0,<2.0.0",
+    "yfinance>=0.2.30,<1.0.0",
+    "pydantic>=2.0.0,<3.0.0",
+    "matplotlib>=3.8.0,<4.0.0",
+    "python-dotenv>=1.0.0,<2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0,<10.0.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
+
+[project.scripts]
+alphacast = "alphacast.cli:cli_entrypoint"
+
+[project.urls]
+Homepage = "https://github.com/arman1o1/earnings-call-podcaster"
+Repository = "https://github.com/arman1o1/earnings-call-podcaster"
+Issues = "https://github.com/arman1o1/earnings-call-podcaster/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alphacast"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "W"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+ignore_missing_imports = true
+files = ["src/alphacast"]

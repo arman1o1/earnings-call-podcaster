@@ -1,17 +1,20 @@
-import os
-import sys
-import pathlib
-from dotenv import load_dotenv, find_dotenv
+"""Standard Google ADK Web entry point for AlphaCast."""
 
-# Automatically load environment variables (.env)
+from __future__ import annotations
+
+import pathlib
+import sys
+
+from dotenv import find_dotenv, load_dotenv
+
 load_dotenv(find_dotenv())
 
-# Ensure current directory is in sys.path
-CURRENT_DIR = pathlib.Path(__file__).parent.resolve()
-if str(CURRENT_DIR) not in sys.path:
-    sys.path.insert(0, str(CURRENT_DIR))
+# Allow `adk web` to run directly from a repository checkout without an editable install.
+_SRC_DIR = pathlib.Path(__file__).resolve().parent / "src"
+if _SRC_DIR.exists() and str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
 
-from agents.root_agent import root_agent
+from alphacast.agents.root_agent import create_root_agent  # noqa: E402
 
-# Standard ADK entry point
+root_agent = create_root_agent()
 agent = root_agent
